@@ -118,6 +118,9 @@ def main():
     # The pick must be the revised revenge draft, and it must lead clearly.
     assert line == WINNER, "pick drifted from the scored winner"
     assert total == 44, "winner total changed"
+    runner_up = max(score(c) for c in CANDIDATES if c[0] != line)
+    assert runner_up == 39, "runner-up total changed"
+    assert total - runner_up == 5, "winner's 5-point lead narrowed"
     assert 1 <= len(line) <= 140, "line outside the 1-140 character gate"
 
     os.makedirs("/output", exist_ok=True)
